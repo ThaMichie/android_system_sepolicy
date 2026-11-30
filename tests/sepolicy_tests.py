@@ -41,6 +41,10 @@ def TestSystemTypeViolations(pol):
         # adb_keys_file hasn't been a system_file_type
         "/product/etc/security/adb_keys",
         "/system/product/etc/security/adb_keys",
+        # Tegra X1 (device/nvidia/sepolicy t210): no system_dlkm partition, so the
+        # GKI modules of the mixed kernel build are in /system/lib/modules, labelled
+        # system_dlkm_file for the vendor module loader (dlkm_loader)
+        "/system/lib/modules",
     ]
 
     return pol.AssertPathTypesHaveAttr(
